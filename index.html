@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术不是瓶颈。从来都不是。 · 老邢的 Newsletter · 2026-05-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg-elev: #131318;
+    --text: #ebe8e0;
+    --text-soft: #b6b2a7;
+    --text-mute: #6e6a62;
+    --line: #2a2925;
+    --accent: #ff5c2a;
+    --accent-soft: #ff8a5c;
+    --person: #6ba8ff;
+    --company: #ff6b6b;
+    --emph: #ff5c2a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.78;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(800px 400px at 80% -10%, rgba(255,92,42,0.06), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(255,92,42,0.04), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 80px 28px 96px; }
+
+  .meta-top {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-top .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+  .meta-top .sep { color: var(--line); }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+  h1 .period { color: var(--accent); }
+
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .subtitle .accent { color: var(--accent); }
+
+  .greet { font-size: 1.1rem; color: var(--text-soft); margin-bottom: 4px; }
+  .greet-sub { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: 38px; }
+
+  p { margin-bottom: 1.4em; font-size: 1.04rem; color: var(--text); }
+  p strong { color: #fff; font-weight: 600; }
+
+  .person { color: var(--person); font-weight: 500; }
+  .company { color: var(--company); font-weight: 500; }
+  .emph { color: var(--emph); font-weight: 700; }
+
+  .section {
+    margin: 64px 0 36px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .section .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .section .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-mute);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .section .rule { flex: 1; height: 1px; background: var(--line); }
+
+  .pull {
+    display: block;
+    font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.34;
+    color: #fff;
+    margin: 36px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .pull .emph { color: var(--accent); }
+
+  blockquote {
+    margin: 32px 0;
+    padding: 18px 22px 18px 24px;
+    background: var(--bg-elev);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    position: relative;
+  }
+  blockquote::before {
+    content: ">>";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+  }
+  blockquote .book {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent-soft);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  blockquote p {
+    margin-bottom: 0.6em;
+    font-size: 0.98rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  blockquote strong { color: #fff; font-weight: 600; }
+
+  .meta-section {
+    margin: 64px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .meta-section .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(255,92,42,0.1);
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meta-section .rule { flex: 1; height: 1px; background: var(--line); }
+
+  ol.process { list-style: none; counter-reset: step; margin-bottom: 24px; }
+  ol.process li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 38px;
+    margin-bottom: 18px;
+    font-size: 0.98rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+  }
+  ol.process li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .reading { color: var(--text-soft); font-size: 0.98rem; line-height: 1.8; }
+  .reading a {
+    color: var(--accent-soft);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+    padding-bottom: 1px;
+  }
+  .reading a:hover { color: var(--accent); border-bottom-style: solid; }
+
+  .finale {
+    display: block;
+    font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+    margin: 80px 0 48px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    letter-spacing: -0.005em;
+  }
+  .finale .accent { color: var(--accent); }
+
+  .signoff { font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+  .signoff-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-mute);
+    letter-spacing: 0.06em;
+  }
+
+  .stamp {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-mute);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 56px 20px 72px; }
+    .meta-top { gap: 10px; font-size: 10px; }
+    .section { margin: 48px 0 28px; }
+    .pull { padding-left: 16px; }
+    blockquote { padding: 16px 18px; }
+    blockquote::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="meta-top">
+    <span class="dot"></span>
+    <span>Newsletter</span>
+    <span class="sep">/</span>
+    <span>Issue 13</span>
+    <span class="sep">/</span>
+    <span>2026.05.12</span>
+    <span class="sep">/</span>
+    <span>Beijing</span>
+  </div>
+
+  <h1>技术不是瓶颈<span class="period">。</span><br>从来都不是<span class="period">。</span></h1>
+
+  <p class="subtitle"><span class="accent">老邢的 Newsletter</span> &nbsp;·&nbsp; on organizations, not algorithms</p>
+
+  <p class="greet">你好！</p>
+  <p class="greet-sub">见信如唔！</p>
+
+  <p>昨天和一位在 <span class="company">字节</span> 做视频生成的 AI 博士生聊了 27 分钟。他的论文发在 ICML、CVPR、NeurIPS，个人主页上挂满了 Highlight 和 Oral。他是那种猎头追着跑的人。</p>
+
+  <p>但他问我的第一个问题是：Frank，毕业了，我该去 <span class="company">美国</span> 还是留在 <span class="company">中国</span>？</p>
+
+  <p>一个顶尖 AI 人才，卡住的不是技术问题。<strong>是<span class="emph">组织选择</span>问题。</strong></p>
+
+  <p>而这个问题的答案，和技术本身几乎无关。</p>
+
+  <div class="section">
+    <span class="num">01</span>
+    <span class="label">诊断 — 组织 &gt; 技术</span>
+    <span class="rule"></span>
+  </div>
+
+  <p>星期二的这场谈话，让我重新想起一个被反复验证的观察：<strong>决定人才产出上限的，从来不是技术，而是他嵌在什么样的<span class="emph">组织</span>里。</strong></p>
+
+  <p><span class="person">林远</span> 在做的事情很有意思——用音频加一张参考图，直接生成带货视频，不需要真人拍。15 秒一段，拼起来就是一支广告。技术上已经很成熟了。</p>
+
+  <p>但聊到"中美差距"的时候，他说了一句话让我停下来。</p>
+
+  <p>"国内和国际在 coding 和 agent 这些系统级工程方面，差距还比较大。"</p>
+
+  <p>注意这个表述——不是算法差距。是<strong>系统级工程差距</strong>。是<strong>组织能力差距</strong>。</p>
+
+  <p class="pull">技术不是任何一个时代的瓶颈，<br><span class="emph">组织</span>的瓶颈才是最大的。</p>
+
+  <p>这和我追踪的 AI 人才转型模式高度吻合。在人才情报中枢收录的 9 种转型模式中，有一条反复出现的暗线——<strong><span class="emph">组织认知先于技术判断</span></strong>。</p>
+
+  <p><span class="person">曹越</span> 从 MSRA 到 <span class="company">Sand.ai</span>，花了十年才走完"论文驱动→问题驱动→垂直整合组织"的进化链。他意识到 OpenAI 真正的壁垒不是模型，是"端到端的组织——产品需求的梯度可以回传到模型团队"。<span class="person">张林峰</span> 在 <span class="company">深势科技</span> 做到第三年才坦白："光在学校做不下去，没能力做工程化。"他们最终解决的都不是技术问题，而是组织问题。</p>
+
+  <p><span class="person">林远</span> 现在就站在这个分岔口。他在 <span class="company">字节</span> 做的方向是对的——生成式 AI 直接替换广告拍摄链条，商业上走得通。但同一个公司内部，不同组的"组织微气候"天差地别。有些组在做真正的探索，有些组在做成熟业务的工程优化。他对这一点是有感知的。</p>
+
+  <blockquote>
+    <span class="book">本·霍洛维茨 / 你所做即你所是</span>
+    <p>很多公司竭力塑造的"企业价值观"之所以毫无价值，是因为它们<strong>关乎信仰，而非行动</strong>。就文化而言，你信仰什么说明不了问题，<strong>你做了什么才是关键</strong>。</p>
+  </blockquote>
+
+  <p>选组比选公司重要。选 leader 比选组重要。选<span class="emph">正反馈方向</span>比选主流架构重要。</p>
+
+  <div class="section">
+    <span class="num">02</span>
+    <span class="label">论证 — 反四平八稳</span>
+    <span class="rule"></span>
+  </div>
+
+  <p>聊到具体选择时，我发现一个很关键的细节。</p>
+
+  <p><span class="person">林远</span> 说他"优先排除教职，倾向工业路线"，但在中美之间"未确定"。会综合考虑公司品牌、薪酬、位置——标准看起来四平八稳。</p>
+
+  <p>但四平八稳的标准，往往导向四平八稳的结果。</p>
+
+  <p>在追踪的案例中，几乎所有做出非线性跃迁的人，都经历过一次<strong><span class="emph">放弃确定性选项</span></strong>的时刻。这是转型模式中的第四条规律。</p>
+
+  <p><span class="person">张林峰</span> 放弃了 MIT 和教职路线，退学创业。<span class="person">曹越</span> 放弃了加入大公司的安稳，"经历光年之外，很难再加入另一家公司"。<span class="person">孙伟杰</span> 放弃概率高但上限低的选项，选了不确定但上限更高的机会。</p>
+
+  <p class="pull">每一个人都没有成功和失败，<br>只有<span class="emph">不同的选择</span>，<br>而且每一个选择都不是四平八稳的。</p>
+
+  <p>我告诉 <span class="person">林远</span>，如果你真的想做出不一样的东西，<span class="company">美国</span> 是第一优先——不是因为美国公司技术更强，而是因为美国工业界的组织文化更愿意给<span class="emph">探索型研究</span>留空间。国内大厂的组织逻辑更接近"战略复制"，而非"战略探索"。美国领先的 1–2 年，差的不是技术代际，是组织能力代际——是"允许你花时间做不一定对的事"的代际。</p>
+
+  <p>AI 人才的职业路径无非四条：<strong><span class="emph">paper→解决问题</span></strong>、<strong><span class="emph">大厂之间流转</span></strong>、<strong><span class="emph">中美流转</span></strong>、<strong><span class="emph">创业</span></strong>。每一条都是选择，每一条都有代价。关键是知道自己放弃的是什么。</p>
+
+  <blockquote>
+    <span class="book">克莱顿·克里斯坦森 / 你要如何衡量你的人生</span>
+    <p>几乎所有战略都是周密战略和意外机遇结合的产物，关键是要<strong>走出去，并行动起来</strong>，一直到你明白将自己的聪明才智、兴趣和重点放在哪里。当你真正找到了适合自己的工作，就应该<strong>立即将应急战略转化成周密战略</strong>。</p>
+  </blockquote>
+
+  <p>克里斯坦森这句话和 <span class="person">林远</span> 现在的处境精确对应。他处在博士第三年，正站在"走出去"的阶段——不是坐在房间里算清楚所有变量再做决定，而是<strong>在行动中发现变量</strong>。</p>
+
+  <div class="section">
+    <span class="num">03</span>
+    <span class="label">处方 — action &gt; think</span>
+    <span class="rule"></span>
+  </div>
+
+  <p>聊到最后，我说了一句可能让他没料到的话。</p>
+
+  <p>"实习期间不要太焦虑工资。关键是你能不能在这个阶段 <span class="emph"><strong>被发现</strong></span>、拿到<span class="emph">正反馈</span>。"</p>
+
+  <p>他笑了笑，没接话。</p>
+
+  <p>但我意识到这句话其实是对很多年轻人说的。这个行业太卷了，卷到大家一上来就在算 ROI——实习工资多少、能不能转正、几年能升 P8。算着算着，就把自己算进了一条最安全也最平庸的轨道上。</p>
+
+  <p class="pull">这是一个 <span class="emph">action</span> 的时代，<br>不是一个 think 的时代。<br>你就做动作就可以了。</p>
+
+  <blockquote>
+    <span class="book">彼得·德鲁克 / 创新与企业家精神</span>
+    <p><strong>企业家精神是一种行动，而不是人格特征。</strong>它的基础在于观念和理论，而非直觉。</p>
+    <p>在社会中，特别是在经济中，<strong>最主要的任务是做与众不同的事，而非将已经做过的事情做得更好。</strong></p>
+  </blockquote>
+
+  <p>德鲁克写这段话的时候肯定不会想到，半个世纪后，它会被用来劝一个做视频生成的 AI 博士生去做选择。但道理一模一样——那些"先想清楚再动"的人，往往想不清楚也动不了。而先动起来的人，在动中自然就想清楚了。</p>
+
+  <p>在追踪的案例里，那些后来跑出来的人，没有一个是在出发前就画好地图的。<span class="person">曹越</span> 2014 年转向深度学习时"有教授明确写不做超过两层神经网络"。<span class="person">罗福莉</span> 2019 年加入幻方时"没人知道量化基金能做 AI"。<span class="person">张林峰</span> 2016 年入 AI4Science 时学术界没人提这个概念。他们不是看准了再动。他们是<strong>动了，才看准了</strong>。</p>
+
+  <div class="meta-section">
+    <span class="tag">Show My Process</span>
+    <span class="rule"></span>
+  </div>
+
+  <ol class="process">
+    <li>周二下午和 <span class="person">林远</span>（化名）通话 27 分钟，讨论了他的研究方向（商品口播视频生成）和职业选择。已约定保持定期交流，互相分享 AI 领域的一线信息。他的职业路线正处于四条典型路径（paper→解决问题 / 大厂流转 / 中美流转 / 创业）的决策节点。</li>
+    <li>对照 AI 人才情报中枢的 9 种人才转型模式，<span class="person">林远</span> 当前契合的模式有：<strong>论文驱动→问题驱动</strong>（正从学术产出转向工业探索）、<strong>放弃确定性选项</strong>（面临中美的结构性选择）、<strong>组织认知先于技术判断</strong>（已有意识但尚未内化）。值得持续追踪。</li>
+    <li>准备后续帮他链接 <span class="company">字节</span> 内部其他探索型研究组，如果他有意向的话。</li>
+  </ol>
+
+  <div class="meta-section">
+    <span class="tag">Now Reading</span>
+    <span class="rule"></span>
+  </div>
+
+  <p class="reading">《<a href="https://book.douban.com/subject/34861226/">你所做即你所是</a>》——本·霍洛维茨。一本讲"企业文化不是价值观宣言，是一系列具体行动"的书。和周二这场谈话意外地对上了。</p>
+
+  <p class="finale">时代的瓶颈不在技术上。<br>一直在<span class="accent">组织</span>上。<br>在你选择把自己放在<span class="accent">哪个组织</span>里。</p>
+
+  <p class="signoff">老邢</p>
+  <p class="signoff-date">2026.5.12 &nbsp;·&nbsp; 星期二 &nbsp;·&nbsp; 北京</p>
+
+  <div class="stamp">
+    <span>frank · laoxing newsletter</span>
+    <span>013 / 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>
